@@ -1,0 +1,239 @@
+/* Subtitle Hider - Overlay Styles */
+
+#subtitle-hider-overlay {
+  position: fixed;
+  z-index: 2147483647; /* Maximum z-index */
+  border-radius: 4px;
+  box-sizing: border-box;
+  display: none;
+  cursor: move;
+  user-select: none;
+  transition: opacity 0.15s ease;
+}
+
+#subtitle-hider-overlay.visible {
+  display: block;
+}
+
+/* Mode styles */
+#subtitle-hider-overlay.mode-blur {
+  background: rgba(128, 128, 128, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#subtitle-hider-overlay.mode-black {
+  background: #000000;
+}
+
+#subtitle-hider-overlay.mode-white {
+  background: #ffffff;
+}
+
+/* Content area */
+.subtitle-hider-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Instructions */
+.subtitle-hider-instructions {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  padding: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+#subtitle-hider-overlay.mode-white .subtitle-hider-instructions {
+  color: rgba(0, 0, 0, 0.8);
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+#subtitle-hider-overlay.show-instructions .subtitle-hider-instructions {
+  opacity: 1;
+}
+
+/* Resize handles */
+.subtitle-hider-handle {
+  position: absolute;
+  background: transparent;
+}
+
+/* Edge handles */
+.subtitle-hider-handle-n {
+  top: -4px;
+  left: 10px;
+  right: 10px;
+  height: 8px;
+  cursor: ns-resize;
+}
+
+.subtitle-hider-handle-s {
+  bottom: -4px;
+  left: 10px;
+  right: 10px;
+  height: 8px;
+  cursor: ns-resize;
+}
+
+.subtitle-hider-handle-e {
+  right: -4px;
+  top: 10px;
+  bottom: 10px;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.subtitle-hider-handle-w {
+  left: -4px;
+  top: 10px;
+  bottom: 10px;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+/* Corner handles */
+.subtitle-hider-handle-nw {
+  top: -4px;
+  left: -4px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+}
+
+.subtitle-hider-handle-ne {
+  top: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  cursor: nesw-resize;
+}
+
+.subtitle-hider-handle-sw {
+  bottom: -4px;
+  left: -4px;
+  width: 14px;
+  height: 14px;
+  cursor: nesw-resize;
+}
+
+.subtitle-hider-handle-se {
+  bottom: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+}
+
+/* Show handles on hover */
+#subtitle-hider-overlay:hover .subtitle-hider-handle {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#subtitle-hider-overlay:hover .subtitle-hider-handle-nw,
+#subtitle-hider-overlay:hover .subtitle-hider-handle-ne,
+#subtitle-hider-overlay:hover .subtitle-hider-handle-sw,
+#subtitle-hider-overlay:hover .subtitle-hider-handle-se {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+/* Context Menu */
+.subtitle-hider-context-menu {
+  position: fixed;
+  z-index: 2147483647;
+  background: #2d2d2d;
+  border: 1px solid #444;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  padding: 4px 0;
+  min-width: 140px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+}
+
+.subtitle-hider-menu-item {
+  padding: 8px 16px;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.subtitle-hider-menu-item:hover {
+  background: #0066cc;
+}
+
+.subtitle-hider-menu-separator {
+  height: 1px;
+  background: #444;
+  margin: 4px 0;
+}
+
+/* Peeking state - click without drag to temporarily hide */
+#subtitle-hider-overlay.peeking {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Reveal mode border elements */
+.subtitle-hider-border {
+  position: absolute;
+  background: #ff0000;
+  display: none;
+  pointer-events: none;
+}
+
+.subtitle-hider-border-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
+.subtitle-hider-border-bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
+.subtitle-hider-border-left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 8px;
+}
+
+.subtitle-hider-border-right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+}
+
+/* Revealed state - transparent center with red border */
+#subtitle-hider-overlay.revealed {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#subtitle-hider-overlay.revealed .subtitle-hider-border {
+  display: block;
+}
+
+#subtitle-hider-overlay.revealed .subtitle-hider-content {
+  display: none;
+}
+
+#subtitle-hider-overlay.revealed .subtitle-hider-instructions {
+  display: none;
+}
